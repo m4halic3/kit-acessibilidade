@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratório de Acessibilidade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+    <header class="main-header">
+        <nav role="navigation" aria-label="Menu Principal">
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Sobre</a></li>
+            </ul>
+        </nav>
+        
+        <div class="accessibility-toolbar">
+            <button onclick="toggleContrast()" aria-label="Alternar Alto Contraste" class="btn-acc"> Contraste</button>
+            <button onclick="changeFontSize(2)" aria-label="Aumentar Fonte" class="btn-acc">A+</button>
+            <button onclick="changeFontSize(-2)" aria-label="Diminuir Fonte" class="btn-acc">A-</button>
+            
+            <select id="color-filter" class="select-acc" aria-label="Filtro para Daltonismo">
+                <option value="default">Cores Padrão</option>
+                <option value="protanopia">Protanopia</option>
+                <option value="deuteranopia">Deuteranopia</option>
+                <option value="tritanopia">Tritanopia</option>
+            </select>
+        </div>
+    </header>
+
+    <main id="conteudo-principal" tabindex="-1">
+        <section class="content-card">
+            <h1>Aprendendo Acessibilidade na Prática</h1>
+            <p>A acessibilidade web permite que pessoas com deficiência entendam, naveguem e interajam com a web de forma efetiva.</p>
+            
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b" 
+                     alt="Um circuito eletrônico brilhando em azul, representando tecnologia de ponta." 
+                     class="filter-image">
+                <button onclick="lerDescricao(this)" class="btn-read">🔊 Ouvir Descrição</button>
+            </div>
+        </section>
+    </main>
+
+<div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+    </div>
+</div>
+    <script src="script.js"></script>
+</body>
+</html>
